@@ -4,6 +4,7 @@ import { useActorDetails } from '../hooks/useActorDetails';
 import { useMovieApiForChain } from '../context/MovieApiContext';
 import { useChainContext } from '../context/ChainContext';
 import { useTranslation } from 'react-i18next';
+import type { TFunction } from 'i18next';
 import type { Movie, MovieCredits } from '../types/movie';
 import { getBridgeMovieIdsForActor, creditsIncludeActor } from '../gamification/actorStats';
 
@@ -35,7 +36,7 @@ function MoviePosterGrid({
   title: string;
   movies: Movie[];
   api: ReturnType<typeof useMovieApiForChain>;
-  t: (key: string, opts?: Record<string, string | number>) => string;
+  t: TFunction;
   className?: string;
 }) {
   if (movies.length === 0) return null;

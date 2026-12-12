@@ -7,6 +7,7 @@ import { useMovieApiForChain } from '../context/MovieApiContext';
 import { useChainContext } from '../context/ChainContext';
 import { Link, useNavigate } from 'react-router-dom';
 import { useTranslation } from 'react-i18next';
+import type { TFunction } from 'i18next';
 import ChallengePointsInline from './ChallengePointsInline';
 import { scoreChainStep } from '../gamification/chainScoring';
 import { useChainUiPreferences } from '../hooks/useChainUiPreferences';
@@ -324,7 +325,7 @@ function MovieGrid({
   crossListMovieIds: Map<number, CrossListEntry[]> | null;
   onSelect: (movie: Movie) => void;
   posterUrl: (path: string | null, size?: string) => string;
-  t: (key: string, options?: Record<string, unknown>) => string;
+  t: TFunction;
 }) {
   /** Pagination is UI-only; `firstSelectableMovieId` uses full sort+search order (see `orderedForSequential` in parent). */
   const displayMovies = useMemo(() => {
